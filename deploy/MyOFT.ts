@@ -36,8 +36,8 @@ const deploy: DeployFunction = async (hre) => {
   const { address } = await deploy(contractName, {
     from: deployer,
     args: [
-      "bnAP3X", // name
-      "bnAP3X", // symbol
+      "TestToken2", // name
+      "TTK2", // symbol
       endpointV2Deployment.address, // LayerZero's EndpointV2 address
       deployer, // owner
     ],
@@ -45,7 +45,9 @@ const deploy: DeployFunction = async (hre) => {
     skipIfAlreadyDeployed: false,
   });
 
-  console.log(`Deployed contract: ${contractName}, network: ${hre.network.name}, address: ${address}`);
+  console.log(
+    `Deployed contract: ${contractName}, network: ${hre.network.name}, address: ${address}`
+  );
 };
 
 deploy.tags = [contractName];

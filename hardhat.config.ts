@@ -9,7 +9,10 @@ import "hardhat-deploy";
 import "hardhat-contract-sizer";
 import "@nomiclabs/hardhat-ethers";
 import "@layerzerolabs/toolbox-hardhat";
-import { HardhatUserConfig, HttpNetworkAccountsUserConfig } from "hardhat/types";
+import {
+  HardhatUserConfig,
+  HttpNetworkAccountsUserConfig,
+} from "hardhat/types";
 
 import { EndpointId } from "@layerzerolabs/lz-definitions";
 
@@ -54,18 +57,33 @@ const config: HardhatUserConfig = {
   networks: {
     "nexus-mainnet": {
       eid: EndpointId.APEXFUSIONNEXUS_V2_MAINNET,
-      url: process.env.RPC_URL_NEXUS_MAINNET || "https://rpc.nexus.mainnet.apexfusion.org",
+      url:
+        process.env.RPC_URL_NEXUS_MAINNET ||
+        "https://rpc.nexus.mainnet.apexfusion.org",
       accounts,
+      safeConfig: {
+        safeUrl: "http://localhost:8000/", // URL of the Safe Transaction Service for the network
+        safeAddress: "0x3de84a6Cf49c6Ad73B7dCDD2E33BC557Fb5286E2", // Address of the Safe wallet for the network
+      },
     },
     "base-mainnet": {
       eid: EndpointId.BASE_V2_MAINNET,
       url: process.env.RPC_URL_BASE_MAINNET || "https://mainnet.base.org",
       accounts,
+      safeConfig: {
+        safeUrl: "https://api.safe.global/tx-service/base", // URL of the Safe Transaction Service for the network
+        safeAddress: "0x64dA2B6168cc1EFa20Cc6e6de70C6a9A8e932Ed6", // Address of the Safe wallet for the network
+      },
     },
     "bnb-mainnet": {
       eid: EndpointId.BSC_V2_MAINNET,
-      url: process.env.RPC_URL_BNB_MAINNET || "https://bsc-dataseed.bnbchain.org",
+      url:
+        process.env.RPC_URL_BNB_MAINNET || "https://bsc-dataseed.bnbchain.org",
       accounts,
+      safeConfig: {
+        safeUrl: "https://api.safe.global/tx-service/bnb", // URL of the Safe Transaction Service for the network
+        safeAddress: "0x64dA2B6168cc1EFa20Cc6e6de70C6a9A8e932Ed6", // Address of the Safe wallet for the network
+      },
     },
 
     hardhat: {
