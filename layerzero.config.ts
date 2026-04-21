@@ -1,7 +1,13 @@
 import { EndpointId } from "@layerzerolabs/lz-definitions";
 import { ExecutorOptionType } from "@layerzerolabs/lz-v2-utilities";
-import { TwoWayConfig, generateConnectionsConfig } from "@layerzerolabs/metadata-tools";
-import { OAppEnforcedOption, OmniPointHardhat } from "@layerzerolabs/toolbox-hardhat";
+import {
+  TwoWayConfig,
+  generateConnectionsConfig,
+} from "@layerzerolabs/metadata-tools";
+import {
+  OAppEnforcedOption,
+  OmniPointHardhat,
+} from "@layerzerolabs/toolbox-hardhat";
 
 const nexusContract: OmniPointHardhat = {
   eid: EndpointId.APEXFUSIONNEXUS_V2_MAINNET,
@@ -29,13 +35,35 @@ const EVM_ENFORCED_OPTIONS: OAppEnforcedOption[] = [
 
 export default async function () {
   const connections = await generateConnectionsConfig([
-    [nexusContract, baseContract, [["LayerZero Labs"], []], [5, 10], [EVM_ENFORCED_OPTIONS, EVM_ENFORCED_OPTIONS]],
-    [nexusContract, bnbContract, [["LayerZero Labs"], []], [5, 10], [EVM_ENFORCED_OPTIONS, EVM_ENFORCED_OPTIONS]],
-    [baseContract, bnbContract, [["LayerZero Labs"], []], [10, 10], [EVM_ENFORCED_OPTIONS, EVM_ENFORCED_OPTIONS]],
+    [
+      nexusContract,
+      baseContract,
+      [["LayerZero Labs", "Nethermind"], []],
+      [5, 10],
+      [EVM_ENFORCED_OPTIONS, EVM_ENFORCED_OPTIONS],
+    ],
+    [
+      nexusContract,
+      bnbContract,
+      [["LayerZero Labs", "Nethermind"], []],
+      [5, 20],
+      [EVM_ENFORCED_OPTIONS, EVM_ENFORCED_OPTIONS],
+    ],
+    [
+      baseContract,
+      bnbContract,
+      [["LayerZero Labs", "Nethermind"], []],
+      [10, 20],
+      [EVM_ENFORCED_OPTIONS, EVM_ENFORCED_OPTIONS],
+    ],
   ]);
 
   return {
-    contracts: [{ contract: nexusContract }, { contract: bnbContract }, { contract: baseContract }],
+    contracts: [
+      { contract: nexusContract },
+      { contract: bnbContract },
+      { contract: baseContract },
+    ],
     connections,
   };
 }
