@@ -38,21 +38,30 @@ export default async function () {
     [
       nexusContract,
       baseContract,
-      [["LayerZero Labs", "Nethermind"], []],
+      [
+        ["Canary"],
+        [["LayerZero Labs", "Deutsche Telekom", "Nethermind", "Horizen"], 3]
+      ],
       [5, 10],
       [EVM_ENFORCED_OPTIONS, EVM_ENFORCED_OPTIONS],
     ],
     [
       nexusContract,
       bnbContract,
-      [["LayerZero Labs", "Nethermind"], []],
+      [
+        ["Canary"],
+        [["LayerZero Labs", "Deutsche Telekom", "Nethermind", "Horizen"], 3]
+      ],
       [5, 20],
       [EVM_ENFORCED_OPTIONS, EVM_ENFORCED_OPTIONS],
     ],
     [
       baseContract,
       bnbContract,
-      [["LayerZero Labs", "Nethermind"], []],
+      [
+        ["Canary"],
+        [["LayerZero Labs", "Deutsche Telekom", "Nethermind", "Horizen"], 3]
+      ],
       [10, 20],
       [EVM_ENFORCED_OPTIONS, EVM_ENFORCED_OPTIONS],
     ],

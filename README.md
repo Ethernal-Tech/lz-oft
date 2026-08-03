@@ -110,3 +110,38 @@ By following these steps, you can focus more on creating innovative omnichain so
 <p align="center">
   Join our <a href="https://layerzero.network/community" style="color: #a77dff">community</a>! | Follow us on <a href="https://x.com/LayerZero_Labs" style="color: #a77dff">X (formerly Twitter)</a>
 </p>
+
+
+## 3) Reconfiguring OApp:
+
+```bash
+pnpm hardhat lz:oapp:wire --oapp-config layerzero.config.ts
+```
+
+## 4) Transfering ownership (includes firstly transfering delegate):
+
+- configure "./layerzero.config.ts" by adding delegate at the end:
+
+  {
+    contract: nexusContract,
+    config: {
+      delegate: '0x012345',
+    }
+  },
+
+```bash
+pnpm hardhat lz:oapp:wire --oapp-config layerzero.config.ts
+```
+
+- configure "./layerzero.config.ts" by adding owner at the end:
+
+  {
+    contract: nexusContract,
+    config: {
+      owner: '0x012345',
+    }
+  },
+
+```bash
+pnpm hardhat lz:ownable:transfer-ownership --oapp-config layerzero.config.ts
+```
